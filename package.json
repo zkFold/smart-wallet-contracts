@@ -1,0 +1,25 @@
+{
+  "name": "smart-wallet-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.30.1",
+  "scripts": {
+    "build": "pnpm run cardano:build && pnpm run evm:build",
+    "ci": "pnpm run format:check && pnpm run test && pnpm run build",
+    "evm:build": "forge build --root evm --deny warnings",
+    "evm:fmt": "forge fmt --root evm",
+    "evm:fmt:check": "forge fmt --root evm --check",
+    "evm:test": "forge test --root evm --deny warnings",
+    "cardano:aiken:check": "test \"$(aiken --version)\" = \"aiken v1.1.23+115682a\" || (echo \"expected aiken v1.1.23+115682a\" >&2; exit 1)",
+    "cardano:budget": "pnpm run cardano:aiken:check && scripts/cardano-budget.sh",
+    "cardano:build": "pnpm run cardano:aiken:check && aiken build -D cardano",
+    "cardano:contract-test": "pnpm run cardano:aiken:check && scripts/cardano-contract-test.sh",
+    "cardano:fmt": "pnpm run cardano:aiken:check && aiken fmt cardano",
+    "cardano:fmt:check": "pnpm run cardano:aiken:check && aiken fmt --check cardano",
+    "cardano:test": "pnpm run cardano:aiken:check && aiken check -D cardano",
+    "format": "pnpm run evm:fmt && pnpm run cardano:fmt",
+    "format:check": "pnpm run evm:fmt:check && pnpm run cardano:fmt:check",
+    "test": "pnpm run evm:test && pnpm run cardano:test && pnpm run cardano:contract-test"
+  }
+}
+

@@ -1,0 +1,4 @@
+# Aiken compilation artifacts
+artifacts/
+build/
+docs/

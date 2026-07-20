@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.30;
+
+error InvalidNativeAmount();
+error InvalidToken();
+error InvalidTokenAmount();
+error InvalidTokenBalanceDelta(uint256 expected, uint256 actual);
+error InvalidRecipient();
+error InvalidClaimCount(uint256 count);
+error InvalidRelayFeeTopUp();
+error RelayFeeTopUpClosed(uint256 availableAt, uint256 currentTimestamp);
+error CellDoesNotExist(bytes32 cellId);
+error GoogleKeyDoesNotExist(bytes32 kidHash);
+error GoogleKeyDisabled(bytes32 kidHash);
+error UnsupportedGoogleKey();
+error InvalidGoogleKid();
+error InvalidGoogleAudience();
+error InvalidGoogleAudienceCount(uint256 count);
+error InvalidGoogleAudienceUpdateNonce(uint256 expected, uint256 actual);
+error TooManyGoogleKeys(uint256 count);
+error DuplicateGoogleKid(bytes32 kidHash);
+error InvalidKeyRegistryNonce(uint256 expected, uint256 actual);
+error KeyRegistryUpdateExpired(uint256 deadline, uint256 currentTimestamp);
+error InvalidSigner(address signer);
+error InvalidSignatureV(uint8 v);
+error InvalidSignatureS(bytes32 s);
+error RefundNotAvailable(uint256 availableAt, uint256 currentTimestamp);
+error InvalidJwtEmailHash(bytes32 expected, bytes32 actual);
+error JwtExpired(uint256 expiration, uint256 currentTimestamp);
+error InvalidJwtPayload();
+error TokenBalanceReadFailed();
+error TransferFromFailed();
+error TransferFailed();

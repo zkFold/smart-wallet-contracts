@@ -1,0 +1,14 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.30"
+evm_version = "paris"
+optimizer = true
+optimizer_runs = 200
+deny = "warnings"
+fs_permissions = [{ access = "read", path = "../test-vectors" }]
+
+[lint]
+exclude_lints = ["block-timestamp"]
